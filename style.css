@@ -2142,3 +2142,36 @@ footer::after{
 .project-feature-media{ background: #3e1a3d; }
 .project-feature-media img{ object-fit: contain; }
 .project-feature:hover .project-feature-media img{ transform: scale(1.03); }
+
+/* ═══════════════════════════════════════════
+   EQUIPE — cartões enxutos (foto em cima, sem folgas vazias)
+   ═══════════════════════════════════════════ */
+.equipe-grid{ gap: 18px; }
+.equipe-grid + .equipe-grid{ margin-top: 18px; }
+.member-card{ padding: 26px 12px 24px; }
+.member-card:hover, .member-card.reveal-done:hover{ transform: translateY(-4px); }
+.member-photo-wrap{ margin-bottom: 14px; }
+.member-photo{ width: 132px; height: 132px; border-width: 2px; }
+.member-name{ font-size: clamp(20px, 1.55vw, 24px); line-height: 1.2; margin-bottom: 5px; }
+.member-role{ font-size: 16.5px; margin-bottom: 14px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.member-socials{ gap: 8px; }
+.member-soc{ width: 46px; height: 46px; border-radius: 11px; }
+.member-soc svg{ width: 18px; height: 18px; }
+@media (max-width: 1180px) and (min-width: 641px){
+  .equipe-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .member-name{ font-size: 24px; }
+}
+/* celular: uma coluna, foto ao lado dos dados (aproveita a largura) */
+@media (max-width: 640px){
+  .equipe-grid{ grid-template-columns: 1fr; gap: 14px; }
+  .equipe-grid + .equipe-grid{ margin-top: 14px; }
+  .member-card{
+    display: grid; grid-template-columns: 100px minmax(0, 1fr); grid-template-rows: auto auto auto;
+    column-gap: 16px; align-items: center; text-align: left; padding: 18px 16px;
+  }
+  .member-photo-wrap{ grid-row: 1 / 4; margin: 0; }
+  .member-photo{ width: 100px; height: 100px; }
+  .member-name{ font-size: clamp(18.5px, 5.2vw, 21px); align-self: end; }
+  .member-role{ font-size: 15px; margin-bottom: 10px; }
+  .member-socials{ justify-content: flex-start; align-self: start; }
+}
